@@ -6,6 +6,8 @@ import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
 import tls from "tls";
+import dotenv from "dotenv";
+dotenv.config()
 
 /* ────────────────────────────────────────────── */
 /* Node 22 + OpenSSL 3 TLS compatibility fix      */
@@ -35,9 +37,7 @@ app.use(express.json());
 /* MongoDB Connection                             */
 /* ────────────────────────────────────────────── */
 
-const MONGO_URI =
-  "mongodb+srv://xolinxiweni_db_user:BU1Ey2pYJ5aAbhcL@funeralcluser.rtbfehe.mongodb.net/remembrance?retryWrites=true&w=majority";
-
+const MONGO_URI = process.env.MONGO_URI
 async function connectDB() {
   try {
     await mongoose.connect(MONGO_URI, {

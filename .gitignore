@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 
+.env
+
+uploads/
+.env
+node_modules/
